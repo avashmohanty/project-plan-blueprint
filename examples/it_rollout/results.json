@@ -1,0 +1,209 @@
+{
+  "project": "IT Rollout - Collaboration Platform, 3 Waves (synthetic)",
+  "planned_working_days": 108.0,
+  "planned_finish": "2026-07-29",
+  "critical_path": [
+    "I1",
+    "I2",
+    "I4",
+    "I6",
+    "I7",
+    "I11",
+    "I12",
+    "I13",
+    "I16",
+    "I17",
+    "I18",
+    "I19",
+    "I20",
+    "I21",
+    "I22"
+  ],
+  "parallel_critical_tasks": 0,
+  "monte_carlo": {
+    "iterations": 10000,
+    "seed": 42,
+    "p50": 134.1426254405617,
+    "p80": 140.798021569857,
+    "p90": 144.56532493104334,
+    "mean": 134.4576984942023,
+    "prob_meet_plan": 0.0
+  },
+  "failure_points": [
+    {
+      "task_id": "I3",
+      "name": "Vendor contract and licensing",
+      "owner": "Procurement",
+      "category": "vendor",
+      "likelihood": 0.8042,
+      "criticality": 0.7066,
+      "expected_delay_days": 5.147920541023973,
+      "severity": "High",
+      "drivers": [
+        "On the longest path in 71% of simulations",
+        "80% chance of running >10% over its 15-day plan",
+        "Expected overrun 7.3 days",
+        "Named risk: Legal redlines extend negotiation (40%, +8d)"
+      ],
+      "recommendations": [
+        "Mitigate 'Legal redlines extend negotiation': assign an owner and trigger date; hold ~3.2d expected contingency.",
+        "Put a dated deliverable and an escalation contact in the vendor contract or SOW.",
+        "Start the vendor-facing work early on a parallel track; do not leave it as a late serial dependency."
+      ]
+    },
+    {
+      "task_id": "I7",
+      "name": "SSO and identity integration",
+      "owner": "Identity Eng",
+      "category": "integration",
+      "likelihood": 0.7906,
+      "criticality": 0.9862,
+      "expected_delay_days": 5.054600847407224,
+      "severity": "High",
+      "drivers": [
+        "On the longest path in 99% of simulations",
+        "79% chance of running >10% over its 12-day plan",
+        "Expected overrun 5.1 days",
+        "Named risk: Directory data inconsistencies break provisioning (40%, +6d)"
+      ],
+      "recommendations": [
+        "Mitigate 'Directory data inconsistencies break provisioning': assign an owner and trigger date; hold ~2.4d expected contingency.",
+        "Prove the interface with a thin end-to-end spike before committing the full build.",
+        "Freeze interface contracts early and assign one named integration owner."
+      ]
+    },
+    {
+      "task_id": "I18",
+      "name": "Wave 3 rollout (Region C)",
+      "owner": "Rollout Manager",
+      "category": "change",
+      "likelihood": 0.7498,
+      "criticality": 1.0,
+      "expected_delay_days": 3.1911744225602217,
+      "severity": "High",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "75% chance of running >10% over its 8-day plan",
+        "Expected overrun 3.2 days",
+        "Named risk: Regional works-council or local compliance hold (30%, +5d)"
+      ],
+      "recommendations": [
+        "Mitigate 'Regional works-council or local compliance hold': assign an owner and trigger date; hold ~1.5d expected contingency.",
+        "Start stakeholder engagement and training scheduling well before go-live.",
+        "Track readiness (not just attendance) with a go/no-go checklist."
+      ]
+    },
+    {
+      "task_id": "I19",
+      "name": "Hypercare",
+      "owner": "Support Lead",
+      "category": "resource",
+      "likelihood": 0.5378,
+      "criticality": 1.0,
+      "expected_delay_days": 2.1095433634069565,
+      "severity": "High",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "54% chance of running >10% over its 15-day plan",
+        "Expected overrun 2.1 days"
+      ],
+      "recommendations": [
+        "Confirm named people and allocation percentages in writing; add a backup for the critical-path owner.",
+        "Level the workload or stagger the overlapping tasks."
+      ]
+    },
+    {
+      "task_id": "I17",
+      "name": "Wave 2 rollout (Region B)",
+      "owner": "Rollout Manager",
+      "category": "change",
+      "likelihood": 0.6434,
+      "criticality": 1.0,
+      "expected_delay_days": 1.7294663698122852,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "64% chance of running >10% over its 8-day plan",
+        "Expected overrun 1.7 days"
+      ],
+      "recommendations": [
+        "Start stakeholder engagement and training scheduling well before go-live.",
+        "Track readiness (not just attendance) with a go/no-go checklist."
+      ]
+    },
+    {
+      "task_id": "I16",
+      "name": "Wave 1 rollout (Region A)",
+      "owner": "Rollout Manager",
+      "category": "change",
+      "likelihood": 0.6403,
+      "criticality": 1.0,
+      "expected_delay_days": 1.689773297465112,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "64% chance of running >10% over its 8-day plan",
+        "Expected overrun 1.7 days"
+      ],
+      "recommendations": [
+        "Start stakeholder engagement and training scheduling well before go-live.",
+        "Track readiness (not just attendance) with a go/no-go checklist."
+      ]
+    },
+    {
+      "task_id": "I12",
+      "name": "Pilot (200 users)",
+      "owner": "Change Lead",
+      "category": "change",
+      "likelihood": 0.6293,
+      "criticality": 0.9995,
+      "expected_delay_days": 1.6537816099356193,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "63% chance of running >10% over its 10-day plan",
+        "Expected overrun 1.7 days"
+      ],
+      "recommendations": [
+        "Start stakeholder engagement and training scheduling well before go-live.",
+        "Track readiness (not just attendance) with a go/no-go checklist."
+      ]
+    },
+    {
+      "task_id": "I11",
+      "name": "Pilot configuration",
+      "owner": "Platform Eng",
+      "category": "integration",
+      "likelihood": 0.5347,
+      "criticality": 0.9995,
+      "expected_delay_days": 0.8339931367120836,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "53% chance of running >10% over its 6-day plan",
+        "Expected overrun 0.8 days"
+      ],
+      "recommendations": [
+        "Prove the interface with a thin end-to-end spike before committing the full build.",
+        "Freeze interface contracts early and assign one named integration owner."
+      ]
+    }
+  ],
+  "structural_flags": [
+    {
+      "kind": "Merge points",
+      "tasks": [
+        "I11",
+        "I16"
+      ],
+      "detail": "Tasks waiting on 3+ predecessors finish only when the latest input lands (merge bias).",
+      "recommendation": "Track every feeder task weekly and integrate partial outputs early."
+    },
+    {
+      "kind": "Plan date is below P50",
+      "tasks": [],
+      "detail": "Only <1% of simulations finish within the deterministic plan of 108 working days; P80 is 141.",
+      "recommendation": "Commit externally to the P80 date (~141 working days) and hold the difference as explicit contingency."
+    }
+  ]
+}
