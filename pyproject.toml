@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-plan-blueprint"
+version = "0.1.0"
+description = "Plan YAML in; Gantt, critical path and Monte Carlo failure-point analysis out."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Avash Mohanty"}]
+dependencies = ["numpy>=1.24", "matplotlib>=3.7", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+plan-blueprint = "plan_blueprint.__main__:main"
+
+[tool.setuptools]
+packages = ["plan_blueprint"]
+
+# Created by Avash Mohanty, 2026
