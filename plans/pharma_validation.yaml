@@ -1,0 +1,88 @@
+# SYNTHETIC EXAMPLE. Invented tasks, owners and durations; no client or employer data.
+# Scenario: GAMP 5 computerized-system validation of a cloud eQMS, from planning to QA release.
+project:
+  name: "Pharma CSV - Cloud eQMS Validation (synthetic)"
+  start: 2026-02-02
+tasks:
+  - {id: P1,  name: "Kick-off and Validation Plan",        duration: 5,  owner: "Validation Lead",   phase: "Planning",   category: scope}
+  - {id: P2,  name: "User Requirements Spec (URS)",        duration: 8,  owner: "Business Analyst",  phase: "Planning",   category: scope, depends_on: [P1], optimistic: 6, pessimistic: 14}
+  - id: P3
+    name: "Supplier audit (vendor QMS)"
+    duration: 10
+    owner: "Quality Auditor"
+    phase: "Planning"
+    category: vendor
+    depends_on: [P1]
+    optimistic: 8
+    pessimistic: 16
+    risks:
+      - {name: "Audit findings need vendor remediation", probability: 0.35, impact_days: 8, category: vendor}
+  - {id: P4,  name: "GxP risk assessment (GAMP 5)",        duration: 5,  owner: "Validation Lead",   phase: "Planning",   category: regulatory, depends_on: [P2]}
+  - {id: P5,  name: "Configuration specification",         duration: 10, owner: "System Admin",      phase: "Build",      category: integration, depends_on: [P2, P4], optimistic: 8, pessimistic: 16}
+  - id: P6
+    name: "Provision VAL and PROD environments"
+    duration: 7
+    owner: "IT Infrastructure"
+    phase: "Build"
+    category: infra
+    depends_on: [P1]
+    risks:
+      - {name: "Access and firewall approvals delayed", probability: 0.30, impact_days: 5, category: infra}
+  - id: P7
+    name: "System configuration build"
+    duration: 15
+    owner: "System Admin"
+    phase: "Build"
+    category: integration
+    depends_on: [P5, P6]
+    optimistic: 12
+    pessimistic: 24
+    risks:
+      - {name: "Configuration rework after spec gaps", probability: 0.35, impact_days: 6, category: scope}
+  - {id: P8,  name: "IQ protocol authoring",               duration: 5,  owner: "Validation Eng A",  phase: "Verify",     category: testing, depends_on: [P5]}
+  - {id: P9,  name: "OQ protocol and scripts authoring",   duration: 12, owner: "Validation Eng A",  phase: "Verify",     category: testing, depends_on: [P4, P5], optimistic: 10, pessimistic: 18}
+  - {id: P10, name: "PQ protocol and scripts authoring",   duration: 8,  owner: "Validation Eng B",  phase: "Verify",     category: testing, depends_on: [P2, P4]}
+  - id: P11
+    name: "QA review and approval of protocols"
+    duration: 6
+    owner: "QA Reviewer"
+    phase: "Verify"
+    category: regulatory
+    depends_on: [P8, P9, P10]
+    optimistic: 5
+    pessimistic: 12
+    risks:
+      - {name: "Protocol rework cycle after QA comments", probability: 0.45, impact_days: 4, category: regulatory}
+  - {id: P12, name: "IQ execution",                        duration: 3,  owner: "Validation Eng A",  phase: "Verify",     category: testing, depends_on: [P7, P11]}
+  - id: P13
+    name: "OQ execution"
+    duration: 10
+    owner: "Validation Eng A"
+    phase: "Verify"
+    category: testing
+    depends_on: [P12]
+    optimistic: 9
+    pessimistic: 18
+    risks:
+      - {name: "Critical deviation raised during OQ", probability: 0.40, impact_days: 6, category: testing}
+  - {id: P14, name: "Data migration plan and mapping",     duration: 6,  owner: "Data Lead",         phase: "Build",      category: data, depends_on: [P2]}
+  - id: P15
+    name: "Migration trial and verification"
+    duration: 8
+    owner: "Data Lead"
+    phase: "Build"
+    category: data
+    depends_on: [P14, P7]
+    risks:
+      - {name: "Legacy data quality issues", probability: 0.40, impact_days: 5, category: data}
+  - {id: P16, name: "Deviation and CAPA resolution",       duration: 6,  owner: "QA Reviewer",       phase: "Verify",     category: regulatory, depends_on: [P13], optimistic: 4, pessimistic: 12}
+  - {id: P17, name: "PQ execution (UAT)",                  duration: 8,  owner: "Business SME Lead", phase: "Verify",     category: testing, depends_on: [P15, P16], optimistic: 7, pessimistic: 14}
+  - {id: P18, name: "SOP drafting",                        duration: 10, owner: "QA Documentation",  phase: "Transition", category: change, depends_on: [P4]}
+  - {id: P19, name: "SOP review and approval",             duration: 5,  owner: "QA Reviewer",       phase: "Transition", category: regulatory, depends_on: [P18]}
+  - {id: P20, name: "User training",                       duration: 6,  owner: "Training Lead",     phase: "Transition", category: change, depends_on: [P7, P19]}
+  - {id: P21, name: "Traceability matrix",                 duration: 4,  owner: "Validation Lead",   phase: "Verify",     category: scope, depends_on: [P17]}
+  - {id: P22, name: "Validation Summary Report (VSR)",     duration: 5,  owner: "Validation Lead",   phase: "Release",    category: regulatory, depends_on: [P3, P20, P21], optimistic: 4, pessimistic: 9}
+  - {id: P23, name: "QA approval and release decision",    duration: 3,  owner: "QA Head",           phase: "Release",    category: regulatory, depends_on: [P22], optimistic: 2, pessimistic: 8}
+  - {id: P24, name: "Go-live",                             duration: 0,  owner: "Validation Lead",   phase: "Release",    category: general, depends_on: [P23]}
+
+# Created by Avash Mohanty, 2026

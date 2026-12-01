@@ -1,1 +1,80 @@
+# SYNTHETIC EXAMPLE. Invented tasks, owners and durations; no client or employer data.
+# Scenario: enterprise collaboration-platform rollout in three regional waves.
+project:
+  name: "IT Rollout - Collaboration Platform, 3 Waves (synthetic)"
+  start: 2026-03-02
+tasks:
+  - {id: I1,  name: "Charter and governance",              duration: 5,  owner: "PMO",             phase: "Initiate",  category: scope}
+  - {id: I2,  name: "Requirements and success criteria",   duration: 8,  owner: "Business Analyst",phase: "Initiate",  category: scope, depends_on: [I1], optimistic: 6, pessimistic: 14}
+  - id: I3
+    name: "Vendor contract and licensing"
+    duration: 15
+    owner: "Procurement"
+    phase: "Initiate"
+    category: vendor
+    depends_on: [I1]
+    optimistic: 12
+    pessimistic: 30
+    risks:
+      - {name: "Legal redlines extend negotiation", probability: 0.40, impact_days: 8, category: vendor}
+  - {id: I4,  name: "Solution architecture",               duration: 8,  owner: "Architect",       phase: "Design",    category: integration, depends_on: [I2], optimistic: 6, pessimistic: 13}
+  - id: I5
+    name: "Security and privacy review"
+    duration: 10
+    owner: "Security Lead"
+    phase: "Design"
+    category: regulatory
+    depends_on: [I4]
+    optimistic: 8
+    pessimistic: 18
+    risks:
+      - {name: "Review findings require design change", probability: 0.35, impact_days: 6, category: regulatory}
+  - {id: I6,  name: "Tenant and environment setup",        duration: 6,  owner: "Platform Eng",    phase: "Build",     category: infra, depends_on: [I3, I4]}
+  - id: I7
+    name: "SSO and identity integration"
+    duration: 12
+    owner: "Identity Eng"
+    phase: "Build"
+    category: integration
+    depends_on: [I4, I6]
+    optimistic: 10
+    pessimistic: 22
+    risks:
+      - {name: "Directory data inconsistencies break provisioning", probability: 0.40, impact_days: 6, category: data}
+  - {id: I8,  name: "Network and endpoint readiness",      duration: 10, owner: "Network Eng",     phase: "Build",     category: infra, depends_on: [I4], optimistic: 8, pessimistic: 16}
+  - {id: I9,  name: "Data migration design",               duration: 8,  owner: "Data Lead",       phase: "Build",     category: data, depends_on: [I2, I4]}
+  - id: I10
+    name: "Migration tooling build and trial"
+    duration: 12
+    owner: "Data Lead"
+    phase: "Build"
+    category: data
+    depends_on: [I9, I6]
+    optimistic: 10
+    pessimistic: 20
+    risks:
+      - {name: "Trial migration fails acceptance threshold", probability: 0.45, impact_days: 7, category: data}
+  - {id: I11, name: "Pilot configuration",                 duration: 6,  owner: "Platform Eng",    phase: "Pilot",     category: integration, depends_on: [I5, I6, I7]}
+  - {id: I12, name: "Pilot (200 users)",                   duration: 10, owner: "Change Lead",     phase: "Pilot",     category: change, depends_on: [I8, I11], optimistic: 10, pessimistic: 15}
+  - {id: I13, name: "Pilot feedback and go/no-go",         duration: 4,  owner: "PMO",             phase: "Pilot",     category: scope, depends_on: [I10, I12]}
+  - {id: I14, name: "Training content",                    duration: 10, owner: "Training Lead",   phase: "Change",    category: change, depends_on: [I2]}
+  - {id: I15, name: "Comms plan and champions network",    duration: 8,  owner: "Change Lead",     phase: "Change",    category: change, depends_on: [I2]}
+  - {id: I16, name: "Wave 1 rollout (Region A)",           duration: 8,  owner: "Rollout Manager", phase: "Rollout",   category: change, depends_on: [I13, I14, I15], optimistic: 7, pessimistic: 14}
+  - {id: I17, name: "Wave 2 rollout (Region B)",           duration: 8,  owner: "Rollout Manager", phase: "Rollout",   category: change, depends_on: [I16], optimistic: 7, pessimistic: 14}
+  - id: I18
+    name: "Wave 3 rollout (Region C)"
+    duration: 8
+    owner: "Rollout Manager"
+    phase: "Rollout"
+    category: change
+    depends_on: [I17]
+    optimistic: 7
+    pessimistic: 14
+    risks:
+      - {name: "Regional works-council or local compliance hold", probability: 0.30, impact_days: 5, category: regulatory}
+  - {id: I19, name: "Hypercare",                           duration: 15, owner: "Support Lead",    phase: "Close",     category: resource, depends_on: [I18]}
+  - {id: I20, name: "Legacy decommission",                 duration: 6,  owner: "Platform Eng",    phase: "Close",     category: data, depends_on: [I19]}
+  - {id: I21, name: "Closure and benefits review",         duration: 4,  owner: "PMO",             phase: "Close",     category: scope, depends_on: [I20]}
+  - {id: I22, name: "Project closed",                      duration: 0,  owner: "PMO",             phase: "Close",     category: general, depends_on: [I21]}
 
+# Created by Avash Mohanty, 2026
