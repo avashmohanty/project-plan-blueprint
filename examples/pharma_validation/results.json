@@ -1,0 +1,214 @@
+{
+  "project": "Pharma CSV - Cloud eQMS Validation (synthetic)",
+  "planned_working_days": 85.0,
+  "planned_finish": "2026-05-29",
+  "critical_path": [
+    "P1",
+    "P2",
+    "P4",
+    "P5",
+    "P9",
+    "P11",
+    "P12",
+    "P13",
+    "P16",
+    "P17",
+    "P21",
+    "P22",
+    "P23",
+    "P24"
+  ],
+  "parallel_critical_tasks": 0,
+  "monte_carlo": {
+    "iterations": 10000,
+    "seed": 42,
+    "p50": 105.35942131191956,
+    "p80": 110.48150112485745,
+    "p90": 113.16235769745904,
+    "mean": 105.44177413346407,
+    "prob_meet_plan": 0.0
+  },
+  "failure_points": [
+    {
+      "task_id": "P13",
+      "name": "OQ execution",
+      "owner": "Validation Eng A",
+      "category": "testing",
+      "likelihood": 0.8089,
+      "criticality": 1.0,
+      "expected_delay_days": 4.734078357013936,
+      "severity": "High",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "81% chance of running >10% over its 10-day plan",
+        "Expected overrun 4.7 days",
+        "Named risk: Critical deviation raised during OQ (40%, +6d)"
+      ],
+      "recommendations": [
+        "Mitigate 'Critical deviation raised during OQ': assign an owner and trigger date; hold ~2.4d expected contingency.",
+        "Shift test-script authoring left and run a dry-run to remove script defects before formal execution.",
+        "Reserve defect-fix capacity explicitly; formal execution with zero rework allowance is not a plan."
+      ]
+    },
+    {
+      "task_id": "P11",
+      "name": "QA review and approval of protocols",
+      "owner": "QA Reviewer",
+      "category": "regulatory",
+      "likelihood": 0.8348,
+      "criticality": 0.7713,
+      "expected_delay_days": 2.7113179264800604,
+      "severity": "High",
+      "drivers": [
+        "On the longest path in 77% of simulations",
+        "83% chance of running >10% over its 6-day plan",
+        "Expected overrun 3.5 days",
+        "Named risk: Protocol rework cycle after QA comments (45%, +4d)"
+      ],
+      "recommendations": [
+        "Mitigate 'Protocol rework cycle after QA comments': assign an owner and trigger date; hold ~1.8d expected contingency.",
+        "Book QA/regulatory reviewers before the task starts and agree a turnaround SLA in writing.",
+        "Submit a draft for early informal review so formal review is a confirmation, not a first read."
+      ]
+    },
+    {
+      "task_id": "P17",
+      "name": "PQ execution (UAT)",
+      "owner": "Business SME Lead",
+      "category": "testing",
+      "likelihood": 0.6406,
+      "criticality": 1.0,
+      "expected_delay_days": 1.7012221243377632,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "64% chance of running >10% over its 8-day plan",
+        "Expected overrun 1.7 days"
+      ],
+      "recommendations": [
+        "Shift test-script authoring left and run a dry-run to remove script defects before formal execution.",
+        "Reserve defect-fix capacity explicitly; formal execution with zero rework allowance is not a plan."
+      ]
+    },
+    {
+      "task_id": "P2",
+      "name": "User Requirements Spec (URS)",
+      "owner": "Business Analyst",
+      "category": "scope",
+      "likelihood": 0.5646,
+      "criticality": 1.0,
+      "expected_delay_days": 1.5149166247482562,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "56% chance of running >10% over its 8-day plan",
+        "Expected overrun 1.5 days"
+      ],
+      "recommendations": [
+        "Baseline scope with a change-control gate; every addition must name what it displaces.",
+        "Split the task into deliverables with their own acceptance criteria."
+      ]
+    },
+    {
+      "task_id": "P16",
+      "name": "Deviation and CAPA resolution",
+      "owner": "QA Reviewer",
+      "category": "regulatory",
+      "likelihood": 0.6032,
+      "criticality": 1.0,
+      "expected_delay_days": 1.494269570274675,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "60% chance of running >10% over its 6-day plan",
+        "Expected overrun 1.5 days"
+      ],
+      "recommendations": [
+        "Book QA/regulatory reviewers before the task starts and agree a turnaround SLA in writing.",
+        "Submit a draft for early informal review so formal review is a confirmation, not a first read."
+      ]
+    },
+    {
+      "task_id": "P5",
+      "name": "Configuration specification",
+      "owner": "System Admin",
+      "category": "integration",
+      "likelihood": 0.5213,
+      "criticality": 1.0,
+      "expected_delay_days": 1.486300559895491,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "52% chance of running >10% over its 10-day plan",
+        "Expected overrun 1.5 days"
+      ],
+      "recommendations": [
+        "Prove the interface with a thin end-to-end spike before committing the full build.",
+        "Freeze interface contracts early and assign one named integration owner."
+      ]
+    },
+    {
+      "task_id": "P23",
+      "name": "QA approval and release decision",
+      "owner": "QA Head",
+      "category": "regulatory",
+      "likelihood": 0.7344,
+      "criticality": 1.0,
+      "expected_delay_days": 1.3912905751996874,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 100% of simulations",
+        "73% chance of running >10% over its 3-day plan",
+        "Expected overrun 1.4 days"
+      ],
+      "recommendations": [
+        "Book QA/regulatory reviewers before the task starts and agree a turnaround SLA in writing.",
+        "Submit a draft for early informal review so formal review is a confirmation, not a first read."
+      ]
+    },
+    {
+      "task_id": "P9",
+      "name": "OQ protocol and scripts authoring",
+      "owner": "Validation Eng A",
+      "category": "testing",
+      "likelihood": 0.4746,
+      "criticality": 0.7713,
+      "expected_delay_days": 1.1528792625283355,
+      "severity": "Medium",
+      "drivers": [
+        "On the longest path in 77% of simulations",
+        "47% chance of running >10% over its 12-day plan",
+        "Expected overrun 1.5 days"
+      ],
+      "recommendations": [
+        "Shift test-script authoring left and run a dry-run to remove script defects before formal execution.",
+        "Reserve defect-fix capacity explicitly; formal execution with zero rework allowance is not a plan."
+      ]
+    }
+  ],
+  "structural_flags": [
+    {
+      "kind": "Merge points",
+      "tasks": [
+        "P11",
+        "P22"
+      ],
+      "detail": "Tasks waiting on 3+ predecessors finish only when the latest input lands (merge bias).",
+      "recommendation": "Track every feeder task weekly and integrate partial outputs early."
+    },
+    {
+      "kind": "Resource overlap",
+      "tasks": [
+        "Validation Eng A: P8 || P9"
+      ],
+      "detail": "1 case(s) where one owner has two tasks scheduled in parallel; the Gantt assumes unlimited capacity.",
+      "recommendation": "Level the schedule or confirm real capacity; re-run after levelling."
+    },
+    {
+      "kind": "Plan date is below P50",
+      "tasks": [],
+      "detail": "Only <1% of simulations finish within the deterministic plan of 85 working days; P80 is 110.",
+      "recommendation": "Commit externally to the P80 date (~110 working days) and hold the difference as explicit contingency."
+    }
+  ]
+}
